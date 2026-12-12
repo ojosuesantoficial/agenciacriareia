@@ -119,13 +119,15 @@ function App() {
       setMessages((current) => [...current, next[index]]);
       if (index + 1 < next.length) {
         setIsTyping(true);
-        window.setTimeout(() => deliver(index + 1), 620);
+        const typingDelay = 5000 + Math.floor(Math.random() * 2001);
+        window.setTimeout(() => deliver(index + 1), typingDelay);
       } else {
         setIsTyping(false);
         after?.();
       }
     };
-    window.setTimeout(() => deliver(0), next.length ? 520 : 420);
+    const firstTypingDelay = next.length ? 5000 + Math.floor(Math.random() * 2001) : 420;
+    window.setTimeout(() => deliver(0), firstTypingDelay);
   };
 
   const sendMessage = (event?: FormEvent) => {
