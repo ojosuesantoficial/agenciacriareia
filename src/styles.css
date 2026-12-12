@@ -345,3 +345,9 @@
 @media (max-width: 950px) {
   .hero { padding-top: 70px; }
 }
+
+/* Segundo ajuste vertical: composição ainda mais próxima do topo. */
+.hero { padding-top: 105px; }
+@media (max-width: 950px) {
+  .hero { padding-top: 45px; }
+}
