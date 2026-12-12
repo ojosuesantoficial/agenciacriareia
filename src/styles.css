@@ -127,3 +127,26 @@
 @media (max-width: 560px) {
   .hero h1 { font-size: 50px; }
 }
+
+/* Balões coloridos flutuando continuamente no fundo. */
+.balloon-field { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+.balloon { position: absolute; bottom: -150px; width: 58px; height: 73px; border-radius: 52% 48% 50% 50%; opacity: .72; filter: saturate(1.12) drop-shadow(0 10px 13px rgba(49, 20, 104, .15)); animation: balloonFloat 18s linear infinite; }
+.balloon::before { content: ''; position: absolute; left: 50%; bottom: -12px; width: 8px; height: 8px; transform: translateX(-50%) rotate(45deg); background: inherit; }
+.balloon::after { content: ''; position: absolute; left: 50%; top: 100%; width: 1px; height: 125px; transform-origin: top center; background: rgba(53, 29, 92, .38); }
+.balloon-purple { left: 7%; background: #9d64ed; animation-duration: 21s; animation-delay: -7s; }
+.balloon-blue { left: 21%; width: 46px; height: 60px; background: #43b9ed; animation-duration: 17s; animation-delay: -13s; }
+.balloon-yellow { left: 38%; width: 52px; height: 67px; background: #ffd33f; animation-duration: 20s; animation-delay: -3s; }
+.balloon-pink { left: 56%; width: 63px; height: 79px; background: #f46ab8; animation-duration: 23s; animation-delay: -16s; }
+.balloon-green { left: 72%; width: 48px; height: 63px; background: #54d49a; animation-duration: 19s; animation-delay: -9s; }
+.balloon-orange { left: 84%; width: 57px; height: 72px; background: #ff9b58; animation-duration: 22s; animation-delay: -19s; }
+.balloon-cyan { left: 93%; width: 42px; height: 55px; background: #52d7d7; animation-duration: 16s; animation-delay: -5s; }
+@keyframes balloonFloat {
+  0% { transform: translate3d(0, 0, 0) rotate(-4deg); }
+  25% { transform: translate3d(24px, -28vh, 0) rotate(5deg); }
+  50% { transform: translate3d(-18px, -58vh, 0) rotate(-3deg); }
+  75% { transform: translate3d(20px, -86vh, 0) rotate(5deg); }
+  100% { transform: translate3d(-8px, -125vh, 0) rotate(-4deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .balloon { animation-duration: 30s; }
+}
