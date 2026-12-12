@@ -144,8 +144,7 @@ function App() {
     delayedReply([
       { id: Date.now() + 1, role: 'ai', text: 'Aí sim! 😍' },
       { id: Date.now() + 2, role: 'ai', text: `Você escolheu o tema ${theme.title}.` },
-      { id: Date.now() + 3, role: 'ai', text: 'Agora vamos escolher quantas fotos você quer criar. 📸' },
-      { id: Date.now() + 4, role: 'ai', text: 'Quantas aventuras você quer guardar desse dia?' },
+      { id: Date.now() + 3, role: 'ai', text: 'Aí sim, quantas aventuras você quer guardar?' },
     ]);
   };
 
