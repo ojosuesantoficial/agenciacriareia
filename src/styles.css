@@ -304,3 +304,16 @@
 .message-row:has(.package-flow) { display: block !important; width: 100%; }
 .message-row:has(.package-flow) > .message-bubble { display: none; }
 .message-row:has(.package-flow) .package-flow { display: block; width: 100%; margin-left: 0; padding-left: 0; }
+
+/* Quadrantes de pacotes em tamanho grande, com leitura mais forte no carrossel. */
+.package-card { flex-basis: 190px; min-height: 270px; padding: 20px 15px 14px; border-radius: 16px; }
+.package-card strong { font-size: 43px; }
+.package-card small { font-size: 12px; }
+.package-card b { margin-top: 8px; font-size: 19px; }
+.package-card p { min-height: 70px; margin: 11px 0; font-size: 11px; line-height: 1.4; }
+.package-card button { padding: 13px 7px; font-size: 12px; }
+.package-badge { top: 10px; right: 10px; padding: 4px 7px; font-size: 8px; }
+@media (max-width: 560px) {
+  .package-card { flex-basis: 180px; min-height: 260px; padding: 18px 13px 13px; }
+  .package-card strong { font-size: 40px; }
+}
