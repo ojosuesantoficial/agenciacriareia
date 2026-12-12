@@ -171,8 +171,7 @@ function App() {
     delayedReply([
       { id: baseId + 1, role: 'ai', text: 'Aí sim! 😍' },
       { id: baseId + 2, role: 'ai', text: `Você escolheu o tema ${selectedThemeName}.` },
-      { id: baseId + 3, role: 'ai', text: 'Agora vamos escolher quantas fotos você quer criar. 📸' },
-    ], () => setPackageAfterMessageId(baseId + 3));
+    ], () => setPackageAfterMessageId(baseId + 2));
   };
 
   const choosePackage = (option: PackageOption) => {

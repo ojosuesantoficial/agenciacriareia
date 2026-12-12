@@ -299,3 +299,8 @@
   50% { background-position: 52% 68%; }
   100% { background-position: 100% 34%; }
 }
+
+/* Na etapa de escolha, os quadrantes ficam sozinhos em uma linha própria. */
+.message-row:has(.package-flow) { display: block !important; width: 100%; }
+.message-row:has(.package-flow) > .message-bubble { display: none; }
+.message-row:has(.package-flow) .package-flow { display: block; width: 100%; margin-left: 0; padding-left: 0; }
