@@ -140,7 +140,6 @@ function App() {
 
   return (
     <main className="site-shell">
-      <div className="confetti confetti-a" /><div className="confetti confetti-b" /><div className="confetti confetti-c" /><div className="confetti confetti-d" /><div className="confetti confetti-e" /><div className="confetti confetti-f" />
       <div className="blob blob-purple" /><div className="blob blob-coral" /><div className="blob blob-blue" />
       <div className="balloon-field" aria-hidden="true"><span className="balloon balloon-purple" /><span className="balloon balloon-blue" /><span className="balloon balloon-yellow" /><span className="balloon balloon-pink" /><span className="balloon balloon-green" /><span className="balloon balloon-orange" /><span className="balloon balloon-cyan" /><span className="balloon balloon-purple balloon-second" /><span className="balloon balloon-blue balloon-second" /><span className="balloon balloon-yellow balloon-second" /><span className="balloon balloon-pink balloon-second" /><span className="balloon balloon-green balloon-second" /><span className="balloon balloon-orange balloon-second" /><span className="balloon balloon-cyan balloon-second" /></div>
       <section className="hero" id="top">
