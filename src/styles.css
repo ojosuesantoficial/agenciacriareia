@@ -210,3 +210,12 @@
   .package-card { flex-basis: 145px; }
   .payment-cnpj { font-size: 17px; }
 }
+
+
+/* Quando o lead avança, o catálogo continua na storyline, mas vira uma etapa passada e compacta. */
+.catalog-archive-label { display: none; }
+.catalog.catalog-archived { max-height: 46px; overflow: hidden; margin-bottom: 4px; opacity: .86; }
+.catalog.catalog-archived .catalog-archive-label { display: block; padding: 8px 10px; border-radius: 12px; color: #53617e; background: #edf2fb; font-size: 10px; font-weight: 700; }
+.catalog.catalog-archived .category-tabs,
+.catalog.catalog-archived .theme-carousel,
+.catalog.catalog-archived .carousel-hint { display: none; }
