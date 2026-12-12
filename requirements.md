@@ -24,3 +24,8 @@ Após a escolha do pacote, a IA confirma “Perfeito! ❤️”, informa que fal
 - `Falar com uma pessoa`: `Claro! ❤️ Vou te encaminhar para nossa equipe continuar seu atendimento.`; no projeto, o botão abre o Direct do Instagram configurado para `7eujosuesantos`.
 - Os pacotes reais são 10 fotos por R$ 34,90, 20 fotos por R$ 74,90, 30 fotos por R$ 104,90 e personalização.
 - O caminho de texto livre observado para “Mickey” responde com três mensagens: `Ahhh, então já consigo imaginar a carinha dele vendo uma foto assim. 😍🎀`, `Agora imagina ele aparecendo em uma cena de aventura, como se tivesse acabado de entrar nesse universo...` e `Quer ver os temas que podemos criar?`, seguido apenas de `✨ Ver temas`.
+
+
+## Validação oficial adicional do fluxo (2026-12-12)
+
+No site oficial, após escolher um tema, o catálogo completo permanece visível como etapa anterior; o card escolhido fica marcado como `✓ Tema escolhido`. A conversa acrescenta `🦸 Quero o tema Mesversário`, `Aí sim! 😍`, `Você escolheu o tema Mesversário.`, `Agora vamos escolher quantas fotos você quer criar. 📸` e `Quantas aventuras você quer guardar desse dia?`. Após `Quero 10 fotos`, o fluxo segue com `Perfeito! ❤️`, a orientação da foto, o PIX, `Assim que realizar o pagamento, envie o comprovante aqui para continuarmos. ❤️`; ao copiar, o botão vira `PIX copiado! ✅` e aparecem `📎 Enviar comprovante` e `💬 Tenho uma dúvida`.
