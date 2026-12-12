@@ -4,8 +4,67 @@ import './styles.css';
 
 type Role = 'ai' | 'user';
 type Message = { id: number; role: Role; text: string };
+type Theme = { title: string; description: string; image: string };
+type Category = { id: string; label: string; themes: Theme[] };
 
 const INSTAGRAM_URL = 'https://www.instagram.com/agenciacriare.online/';
+const IMG = 'https://base44.app/api/apps/6ab4217d58387529925fb329/files/mp/public/6ab4217d58387529925fb329/';
+const HERO_IMG = 'https://media.base44.com/images/public/user_6ab1c216e96b1f831eae7c95/';
+
+const categories: Category[] = [
+  {
+    id: 'birthday', label: '🎉 Aniversário Infantil', themes: [
+      { title: 'Mesversário 🎂', description: 'Cada mês do seu bebê vira uma cena encantada, com bolo, balões e muito carinho.', image: `${IMG}d3e45a05dbf8249f3c3473cd7ce2c452_image-1797013627859.jpg` },
+      { title: 'Aniversário 🎈', description: 'A idade que ele tanto esperou ganha cenário de festa, luzes e muita alegria.', image: `${IMG}205a6922b68cee4efda0f4f2c8d23921_image-1797013633618.jpg` },
+      { title: 'Natal 🎄', description: 'Um Natal mágico, com árvore iluminada, presentes e o primeiro Natal do seu bebê.', image: `${IMG}0c0db3f70d161f933fb2be2201c45bf9_image-1797013632090.jpg` },
+      { title: 'Mesversário Lilás 💜', description: 'Um cenário lilás, delicado e cheio de luz para guardar essa fase.', image: `${IMG}bc7e9ec6ddb7ce9ac514736614e39f29_image-1797013628628.jpg` },
+      { title: 'Mesversário Rosa 🎀', description: 'Festa cor-de-rosa, com bolo e balões para celebrar mais um mês.', image: `${IMG}ff8862e14cc312b3bec1fa141ca9c0c9_image-1797013629260.jpg` },
+      { title: 'Meu Primeiro Natal 🎁', description: 'O primeiro Natal do bebê registrado como um conto de fadas.', image: `${IMG}74e678506a91db41d37ab22fb7e9b756_image-1797013629827.jpg` },
+      { title: 'Natal Encantado ✨', description: 'Gorro do Papai Noel, luzes quentinhas e o clima de festa de Natal.', image: `${IMG}e90ee0906ec39c37ea9b21c96c77397b_image-1797013630477.jpg` },
+      { title: 'Meu Primeiro Natal Bebê 🌟', description: 'A carinha do bebê transformada em uma cena de Natal inesquecível.', image: `${IMG}d9f738a6aeaafa8b981d4dc0498b4f2c_image-1797013632667.jpg` },
+      { title: 'Mesversário Bebê 🍼', description: 'Bolo, balões e muita fofura para celebrar mais um mês de vida.', image: `${IMG}b5ec8f798d835e910151510533ee1d0a_image-1797013633154.jpg` },
+      { title: 'Natal Bebê 🎅', description: 'O bebê em uma cena natalina cheia de ternura e brilho.', image: `${IMG}bb54242b5f507cd19429ec66b3e3c909_image-1797013634091.jpg` },
+      { title: 'Natal Tradicional 🎄', description: 'Verde e vermelho, árvore iluminada e o clima clássico do Natal.', image: `${IMG}feb9024e946f3e3d124f4fd40fbf4f09_image-1797013635608.jpg` },
+      { title: 'Mesversário Dourado 👑', description: 'Detalhes dourados, luz suave e um cenário elegante.', image: `${IMG}c1e4d2f4821fb7bbe0cd9a8e5b37fdd1_image-1797013636395.jpg` },
+      { title: 'Mesversário Luxo 🕯️', description: 'Um ensaio sofisticado, com dourado e muito charme.', image: `${IMG}b608d9e822584089e2c010b6b05c10d2_image-1797013637425.jpg` },
+      { title: 'Meu Primeiro Natal Menina 🎀', description: 'Um Natal delicado, com vestido de festa e muita doçura.', image: `${IMG}43c67634da47321cd4d32e4bf01536e4_image-1797013637868.jpg` },
+    ],
+  },
+  {
+    id: 'heroes', label: '🦸 Super-Heróis', themes: [
+      { title: 'Capitão América 🛡️', description: 'Escudo em mãos e coragem de sobra para viver a aventura ao lado do herói.', image: `${HERO_IMG}d576889a2_1.png/v1/fill/w_232,h_290,al_c,q_90,usm_0.66_1.00_0.01,enc_webp,quality_auto/d576889a2_1.webp` },
+      { title: 'Homem-Aranha 🕷️', description: 'Uma festa no alto dos prédios, entre teias, luzes da cidade e muita emoção.', image: `${HERO_IMG}46bfe4baa_1.png/v1/fill/w_232,h_290,al_c,q_90,usm_0.66_1.00_0.01,enc_webp,quality_auto/46bfe4baa_1.webp` },
+      { title: 'Thor ⚡', description: 'O poder do trovão e uma selfie inesquecível com o Deus do Trovão.', image: `${HERO_IMG}7bd07413a_1.png/v1/fill/w_232,h_290,al_c,q_90,usm_0.66_1.00_0.01,enc_webp,quality_auto/7bd07413a_1.webp` },
+      { title: 'Wolverine 💛', description: 'Garras, coragem e a família inteira no mesmo uniforme de herói.', image: `${HERO_IMG}fb23c15bc_1.png/v1/fill/w_232,h_290,al_c,q_90,usm_0.66_1.00_0.01,enc_webp,quality_auto/fb23c15bc_1.webp` },
+      { title: 'Família Capitão América ⭐', description: 'A família toda unida no mesmo time, pronta para salvar o dia.', image: `${HERO_IMG}61e2b9032_People_posing_in_costumes_20260916121829.jpeg/v1/fill/w_232,h_290,al_c,q_90,usm_0.66_1.00_0.01,enc_webp,quality_auto/61e2b9032_People_posing_in_costumes_20260916121829.webp` },
+      { title: 'Hulk 💚', description: 'Força, alegria e um abraço gigante do herói mais verde de todos.', image: `${HERO_IMG}85eb4db92_People_posing_with_Hulk_20260916122306.jpeg/v1/fill/w_232,h_290,al_c,q_90,usm_0.66_1.00_0.01,enc_webp,quality_auto/85eb4db92_People_posing_with_Hulk_20260916122306.webp` },
+      { title: 'Pequena Sereia 🧜‍♀️', description: 'Uma tarde mágica à beira-mar, entre conchas, ondas e muito brilho.', image: `${HERO_IMG}0fc729dc6_People_posing_with_mermaid_20260916094411.jpeg/v1/fill/w_232,h_290,al_c,q_90,usm_0.66_1.00_0.01,enc_webp,quality_auto/0fc729dc6_People_posing_with_mermaid_20260916094411.webp` },
+      { title: 'Mickey e Minnie 🎀', description: 'Um jardim encantado com a turminha mais querida de todos os tempos.', image: `${HERO_IMG}16768b6b7_People_posing_with_Mickey_Mouse_20260916094616.jpeg/v1/fill/w_232,h_290,al_c,q_90,usm_0.66_1.00_0.01,enc_webp,quality_auto/16768b6b7_People_posing_with_Mickey_Mouse_20260916094616.webp` },
+      { title: 'Homem de Ferro 🦾', description: 'Armadura brilhando e uma festa no topo da cidade ao lado do herói.', image: `${HERO_IMG}fed11fb85_People_wearing_Iron_Man_costumes_20260916121734.jpeg/v1/fill/w_232,h_290,al_c,q_90,usm_0.66_1.00_0.01,enc_webp,quality_auto/fed11fb85_People_wearing_Iron_Man_costumes_20260916121734.webp` },
+    ],
+  },
+  {
+    id: 'christmas', label: '🎄 Natal', themes: [
+      { title: 'Natal 🎄', description: 'Um Natal mágico, com árvore iluminada, presentes e o primeiro Natal do seu bebê.', image: `${IMG}0c0db3f70d161f933fb2be2201c45bf9_image-1797013632090.jpg` },
+      { title: 'Meu Primeiro Natal 🎁', description: 'O primeiro Natal do bebê registrado como um conto de fadas.', image: `${IMG}74e678506a91db41d37ab22fb7e9b756_image-1797013629827.jpg` },
+      { title: 'Natal Encantado ✨', description: 'Gorro do Papai Noel, luzes quentinhas e o clima de festa de Natal.', image: `${IMG}e90ee0906ec39c37ea9b21c96c77397b_image-1797013630477.jpg` },
+      { title: 'Meu Primeiro Natal Bebê 🌟', description: 'A carinha do bebê transformada em uma cena de Natal inesquecível.', image: `${IMG}d9f738a6aeaafa8b981d4dc0498b4f2c_image-1797013632667.jpg` },
+      { title: 'Natal Bebê 🎅', description: 'O bebê em uma cena natalina cheia de ternura e brilho.', image: `${IMG}bb54242b5f507cd19429ec66b3e3c909_image-1797013634091.jpg` },
+      { title: 'Natal Tradicional 🎄', description: 'Verde e vermelho, árvore iluminada e o clima clássico do Natal.', image: `${IMG}feb9024e946f3e3d124f4fd40fbf4f09_image-1797013635608.jpg` },
+      { title: 'Meu Primeiro Natal Menina 🎀', description: 'Um Natal delicado, com vestido de festa e muita doçura.', image: `${IMG}43c67634da47321cd4d32e4bf01536e4_image-1797013637868.jpg` },
+    ],
+  },
+  {
+    id: 'months', label: '🎂 Mesversário', themes: [
+      { title: 'Mesversário 🎂', description: 'Cada mês do seu bebê vira uma cena encantada, com bolo, balões e muito carinho.', image: `${IMG}d3e45a05dbf8249f3c3473cd7ce2c452_image-1797013627859.jpg` },
+      { title: 'Mesversário Lilás 💜', description: 'Um cenário lilás, delicado e cheio de luz para guardar essa fase.', image: `${IMG}bc7e9ec6ddb7ce9ac514736614e39f29_image-1797013628628.jpg` },
+      { title: 'Mesversário Rosa 🎀', description: 'Festa cor-de-rosa, com bolo e balões para celebrar mais um mês.', image: `${IMG}ff8862e14cc312b3bec1fa141ca9c0c9_image-1797013629260.jpg` },
+      { title: 'Mesversário Bebê 🍼', description: 'Bolo, balões e muita fofura para celebrar mais um mês de vida.', image: `${IMG}b5ec8f798d835e910151510533ee1d0a_image-1797013633154.jpg` },
+      { title: 'Mesversário Dourado 👑', description: 'Detalhes dourados, luz suave e um cenário elegante.', image: `${IMG}c1e4d2f4821fb7bbe0cd9a8e5b37fdd1_image-1797013636395.jpg` },
+      { title: 'Mesversário Luxo 🕯️', description: 'Um ensaio sofisticado, com dourado e muito charme.', image: `${IMG}b608d9e822584089e2c010b6b05c10d2_image-1797013637425.jpg` },
+    ],
+  },
+];
 
 const starterMessages: Message[] = [
   { id: 1, role: 'ai', text: 'Oi! 👋✨ Eu sou a Criare IA.' },
@@ -13,20 +72,22 @@ const starterMessages: Message[] = [
   { id: 3, role: 'ai', text: 'Qual é o personagem ou universo que faz os olhos do seu pequeno brilharem? 🥰' },
 ];
 
-const themes = ['🦸 Super-heróis', '👑 Princesas', '🧙 Fantasia', '🚀 Espaço', '🦖 Dinossauros', '🧜 Fundo do mar'];
-
 function App() {
   const [messages, setMessages] = useState<Message[]>(starterMessages);
   const [input, setInput] = useState('');
-  const [showThemes, setShowThemes] = useState(false);
+  const [showCatalog, setShowCatalog] = useState(false);
+  const [activeCategory, setActiveCategory] = useState('birthday');
   const [isTyping, setIsTyping] = useState(false);
 
-  const reply = (newMessages: Message[], delay = 420) => {
+  const activeThemes = categories.find((category) => category.id === activeCategory)?.themes ?? [];
+
+  const delayedReply = (next: Message[], after?: () => void) => {
     setIsTyping(true);
     window.setTimeout(() => {
-      setMessages((current) => [...current, ...newMessages]);
+      setMessages((current) => [...current, ...next]);
       setIsTyping(false);
-    }, delay);
+      after?.();
+    }, 420);
   };
 
   const sendMessage = (event?: FormEvent) => {
@@ -35,37 +96,44 @@ function App() {
     if (!text || isTyping) return;
     setMessages((current) => [...current, { id: Date.now(), role: 'user', text }]);
     setInput('');
-    reply([
+    delayedReply([
       { id: Date.now() + 1, role: 'ai', text: 'Amei essa ideia! ✨ Esse universo pode virar uma aventura incrível.' },
       { id: Date.now() + 2, role: 'ai', text: 'Quer ver alguns temas ou prefere saber como funciona?' },
     ]);
   };
 
-  const choose = (label: string, answer: Message[]) => {
-    setMessages((current) => [...current, { id: Date.now(), role: 'user', text: label }]);
-    setShowThemes(false);
-    reply(answer);
-  };
-
   const showThemeList = () => {
     setMessages((current) => [...current, { id: Date.now(), role: 'user', text: '🦸 Ver os temas' }]);
-    setShowThemes(true);
-    reply([{ id: Date.now() + 1, role: 'ai', text: 'Temos ideias para todos os tipos de aventura. Qual combina mais com seu pequeno?' }]);
+    setShowCatalog(false);
+    delayedReply([
+      { id: Date.now() + 1, role: 'ai', text: 'Agora vem a parte divertida. 😍' },
+      { id: Date.now() + 2, role: 'ai', text: 'Escolha uma categoria e deslize para ver os temas que mais combinam com a festa:' },
+    ], () => setShowCatalog(true));
   };
 
-  const showHow = () => choose('📸 Quero saber como funciona', [
-    { id: Date.now() + 1, role: 'ai', text: 'É simples: você escolhe um universo e envia algumas fotos.' },
-    { id: Date.now() + 2, role: 'ai', text: 'A nossa equipe cria um ensaio temático exclusivo, com inteligência artificial e muito carinho. ✨' },
-  ]);
+  const chooseTheme = (theme: Theme) => {
+    setMessages((current) => [...current, { id: Date.now(), role: 'user', text: '🦸 Quero esse tema' }]);
+    delayedReply([{ id: Date.now() + 1, role: 'ai', text: `${theme.title} é uma escolha linda! Vamos criar essa aventura para vocês. ✨` }]);
+  };
 
-  const showQuestion = () => choose('💬 Tenho uma dúvida', [
-    { id: Date.now() + 1, role: 'ai', text: 'Claro! Escreva sua dúvida aqui embaixo que eu te ajudo.' },
-  ]);
+  const showHow = () => {
+    setMessages((current) => [...current, { id: Date.now(), role: 'user', text: '📸 Quero saber como funciona' }]);
+    delayedReply([
+      { id: Date.now() + 1, role: 'ai', text: 'É simples: você escolhe um universo e envia algumas fotos.' },
+      { id: Date.now() + 2, role: 'ai', text: 'A nossa equipe cria um ensaio temático exclusivo, com inteligência artificial e muito carinho. ✨' },
+    ]);
+  };
+
+  const showQuestion = () => {
+    setMessages((current) => [...current, { id: Date.now(), role: 'user', text: '💬 Tenho uma dúvida' }]);
+    delayedReply([{ id: Date.now() + 1, role: 'ai', text: 'Claro! Escreva sua dúvida aqui embaixo que eu te ajudo.' }]);
+  };
 
   const restart = () => {
     setMessages(starterMessages);
     setInput('');
-    setShowThemes(false);
+    setShowCatalog(false);
+    setActiveCategory('birthday');
     setIsTyping(false);
   };
 
@@ -74,34 +142,9 @@ function App() {
       <div className="confetti confetti-a" /><div className="confetti confetti-b" /><div className="confetti confetti-c" /><div className="confetti confetti-d" /><div className="confetti confetti-e" /><div className="confetti confetti-f" />
       <div className="blob blob-purple" /><div className="blob blob-coral" /><div className="blob blob-blue" />
       <section className="hero" id="top">
-        <div className="hero-copy">
-          <div className="brand-pill">✧ <span>AGÊNCIA CRIARE</span></div>
-          <h1>O aniversário do seu<br className="desktop-break" /> filho <span>está chegando?</span></h1>
-          <p className="hero-lead">Transformamos seu momento simples em uma <span>história real.</span></p>
-          <p className="hero-description">Ensaios temáticos criados com inteligência artificial: seu filho dentro do universo que ele mais ama, sem sair de casa.</p>
-          <div className="hero-actions">
-            <a className="primary-cta" href={INSTAGRAM_URL} target="_blank" rel="noreferrer"><span>✨ Quero criar essa aventura</span><b>↗</b></a>
-          </div>
-        </div>
-
-        <div className="chat-column">
-          <section className="chat-card" aria-label="Atendimento Criare IA">
-            <div className="chat-head">
-              <div className="chat-avatar">✦</div>
-              <div className="chat-title"><strong>Criare IA</strong><span><i /> Online agora&nbsp;&nbsp; Atendimento Agência Criare</span></div>
-              <button className="restart-button" onClick={restart} aria-label="Reiniciar conversa">↻</button>
-            </div>
-            <div className="chat-body" aria-live="polite">
-              {messages.map((message) => <div key={message.id} className={`message-row ${message.role}`}><div className="message-bubble">{message.text}</div></div>)}
-              {isTyping && <div className="message-row ai"><div className="message-bubble typing"><span /><span /><span /></div></div>}
-              {showThemes && !isTyping && <div className="theme-grid">{themes.map((theme) => <button key={theme} onClick={() => choose(theme, [{ id: Date.now() + 1, role: 'ai', text: `${theme} é uma escolha maravilhosa! Vou te explicar como podemos criar essa aventura. ✨` }])}>{theme}</button>)}</div>}
-              {!isTyping && <div className="quick-actions"><button onClick={showThemeList}>🦸 Ver os temas</button><button onClick={showHow}>📸 Quero saber como funciona</button><button onClick={showQuestion}>💬 Tenho uma dúvida</button></div>}
-            </div>
-            <form className="chat-input" onSubmit={sendMessage}><input value={input} onChange={(event) => setInput(event.target.value)} placeholder="Escreva sua mensagem..." aria-label="Escreva sua mensagem" /><button type="submit" aria-label="Enviar" disabled={!input.trim() || isTyping}>➤</button></form>
-          </section>
-        </div>
+        <div className="hero-copy"><div className="brand-pill">✧ <span>AGÊNCIA CRIARE</span></div><h1>O aniversário do seu<br className="desktop-break" /> filho <span>está chegando?</span></h1><p className="hero-lead">Transformamos seu momento simples em uma <span>história real.</span></p><p className="hero-description">Ensaios temáticos criados com inteligência artificial: seu filho dentro do universo que ele mais ama, sem sair de casa.</p><div className="hero-actions"><a className="primary-cta" href={INSTAGRAM_URL} target="_blank" rel="noreferrer"><span>✨ Quero criar essa aventura</span><b>↗</b></a></div></div>
+        <div className="chat-column"><section className="chat-card" aria-label="Atendimento Criare IA"><div className="chat-head"><div className="chat-avatar">✦</div><div className="chat-title"><strong>Criare IA</strong><span><i /> Online agora&nbsp;&nbsp; Atendimento Agência Criare</span></div><button className="restart-button" onClick={restart} aria-label="Reiniciar conversa">↻</button></div><div className="chat-body" aria-live="polite">{messages.map((message) => <div key={message.id} className={`message-row ${message.role}`}><div className="message-bubble">{message.text}</div></div>)}{isTyping && <div className="message-row ai"><div className="message-bubble typing"><span /><span /><span /></div></div>}{showCatalog && !isTyping && <div className="catalog"><div className="category-tabs">{categories.map((category) => <button className={activeCategory === category.id ? 'active' : ''} key={category.id} onClick={() => setActiveCategory(category.id)}>{category.label}</button>)}</div><div className="theme-carousel">{activeThemes.map((theme) => <article className="theme-card" key={theme.title}><img src={theme.image} alt={theme.title} /><div className="theme-copy"><h3>{theme.title}</h3><p>{theme.description}</p><button onClick={() => chooseTheme(theme)}>🦸 Quero esse tema</button></div></article>)}</div><div className="carousel-hint">‹ <span>deslize para ver mais temas</span> ›</div></div>}{!isTyping && !showCatalog && <div className="quick-actions"><button onClick={showThemeList}>🦸 Ver os temas</button><button onClick={showHow}>📸 Quero saber como funciona</button><button onClick={showQuestion}>💬 Tenho uma dúvida</button></div>}</div><form className="chat-input" onSubmit={sendMessage}><input value={input} onChange={(event) => setInput(event.target.value)} placeholder="Escreva sua mensagem..." aria-label="Escreva sua mensagem" /><button type="submit" aria-label="Enviar" disabled={!input.trim() || isTyping}>➤</button></form></section></div>
       </section>
-
       <footer className="footer"><div><strong>Agência Criare</strong><span>Agência Matriz: Josué Ferreira Pereira dos Santos</span><span>CNPJ: 63.665.794/0001-22</span></div><div className="footer-right"><a href="#top">agenciacriare.online</a><nav><a href="#termos">Termos de Uso</a><a href="#privacidade">Política de Privacidade</a><a href="#reembolso">Política de Reembolso</a></nav><small>© 2026 Agência Criare. Todos os direitos reservados.</small></div></footer>
     </main>
   );

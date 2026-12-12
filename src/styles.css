@@ -15,3 +15,25 @@
 @keyframes pop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } } @keyframes blink { 0%, 70%, 100% { opacity: .3; } 35% { opacity: 1; } }
 @media (max-width: 950px) { .hero { grid-template-columns: 1fr; gap: 65px; padding: 90px 7.2vw 120px; min-height: auto; }.hero-copy { max-width: 680px; }.chat-column { justify-self: center; margin-top: 0; }.footer { padding-top: 10px; } }
 @media (max-width: 560px) { .hero { padding: 55px 20px 85px; min-height: auto; }.brand-pill { margin-bottom: 22px; }.hero h1 { font-size: 45px; }.desktop-break { display: none; }.hero h1 span { white-space: normal; }.hero-lead { font-size: 23px; }.hero-description { font-size: 13px; }.primary-cta { width: 100%; }.chat-column { width: 100%; }.chat-body { min-height: 330px; }.footer { flex-direction: column; padding: 20px; gap: 23px; }.footer-right { align-items: flex-start; text-align: left; }.footer nav { flex-wrap: wrap; gap: 10px; }.theme-grid { grid-template-columns: 1fr; padding-left: 4px; } }
+
+/* Catálogo fiel da referência: categorias e cards com rolagem horizontal dentro do modal. */
+.catalog { margin-top: 10px; animation: pop .3s ease both; }
+.category-tabs { display: flex; gap: 5px; overflow-x: auto; padding: 2px 0 8px; scrollbar-width: none; }
+.category-tabs::-webkit-scrollbar, .theme-carousel::-webkit-scrollbar { display: none; }
+.category-tabs button { flex: 0 0 auto; border: 0; border-radius: 99px; background: transparent; color: #65708b; padding: 7px 8px; font-size: 9px; white-space: nowrap; cursor: pointer; }
+.category-tabs button.active { color: #fff; background: #0c72b3; box-shadow: 0 4px 10px rgba(11, 96, 166, .2); }
+.theme-carousel { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 2px 0 6px; scrollbar-width: none; }
+.theme-card { flex: 0 0 162px; min-height: 315px; overflow: hidden; scroll-snap-align: start; border: 1px solid #e1e6f0; border-radius: 12px; background: #fff; box-shadow: 0 2px 9px rgba(43, 58, 109, .08); }
+.theme-card img { display: block; width: 100%; height: 172px; object-fit: cover; background: #edf1f9; }
+.theme-copy { padding: 9px 9px 10px; }
+.theme-copy h3 { min-height: 30px; margin: 0 0 5px; color: #1d2d4e; font-size: 11px; line-height: 1.25; }
+.theme-copy p { min-height: 63px; margin: 0 0 8px; color: #737b8c; font-size: 9px; line-height: 1.35; }
+.theme-copy button { width: 100%; border: 0; border-radius: 99px; padding: 8px 5px; color: #ffe34a; background: #0969ab; font-size: 9px; font-weight: 700; cursor: pointer; transition: transform .2s, background .2s; }
+.theme-copy button:hover { transform: translateY(-1px); background: #07558e; }
+.carousel-hint { display: flex; justify-content: space-between; align-items: center; padding: 3px 4px 1px; color: #a2acc0; font-size: 17px; }
+.carousel-hint span { font-size: 8px; letter-spacing: .03em; }
+@media (max-width: 560px) { .category-tabs button { font-size: 8px; padding-left: 6px; padding-right: 6px; }.theme-card { flex-basis: 153px; }.theme-card img { height: 158px; } }
+
+/* Na referência, dois cards ficam visíveis por vez dentro do modal. */
+.theme-card { flex-basis: 205px; }
+@media (max-width: 560px) { .theme-card { flex-basis: 182px; } }

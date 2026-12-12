@@ -1,29 +1,6 @@
-# Requisitos do produto — Agência Criare
 
-## Objetivo
-Criar uma réplica visual fiel da página de referência fornecida em `agenciacriareonline.base44.app`, preservando a composição colorida, o headline, o CTA e o modal Criare IA.
+## Catálogo pesquisado na referência
 
-## Identidade visual
-A página deve usar um fundo vibrante em gradiente roxo, azul, magenta, rosa e laranja, com confetes e formas coloridas. O headline deve ser branco com o trecho “está chegando?” em amarelo. O CTA deve ser amarelo, arredondado e destacado. O modal deve ser branco, com cabeçalho azul, avatar amarelo e bolhas de conversa claras.
+O botão “🦸 Ver os temas” abre a mensagem “Agora vem a parte divertida. 😍” e, em seguida, “Escolha uma categoria e deslize para ver os temas que mais combinam com a festa:”. As categorias reais são “🎉 Aniversário Infantil”, “🦸 Super-Heróis”, “🎄 Natal” e “🎂 Mesversário”.
 
-## Conteúdo e CTA
-- Headline: “O aniversário do seu filho está chegando?”
-- Apoio: “Transformamos seu momento simples em uma história real.”
-- Descrição: “Ensaios temáticos criados com inteligência artificial: seu filho dentro do universo que ele mais ama, sem sair de casa.”
-- CTA: “✨ Quero criar essa aventura”, direcionado ao Instagram da Agência Criare.
-
-## Fluxo do modal
-A conversa começa exatamente com:
-1. “Oi! 👋✨ Eu sou a Criare IA.”
-2. “Me conta uma coisa...”
-3. “Qual é o personagem ou universo que faz os olhos do seu pequeno brilharem? 🥰”
-
-As ações rápidas iniciais são:
-- “🦸 Ver os temas”
-- “📸 Quero saber como funciona”
-- “💬 Tenho uma dúvida”
-
-Não perguntar o nome do lead no início. O campo de texto deve usar “Escreva sua mensagem...”.
-
-## Responsividade
-A composição deve funcionar em desktop e mobile, mantendo o gradiente, a hierarquia do texto e o modal como foco de conversão.
+A réplica agora usa os cards reais observados no site, com os títulos, descrições e imagens públicas correspondentes. Entre eles estão Mesversário, Aniversário, Natal, Mesversário Lilás, Mesversário Rosa, Meu Primeiro Natal, Natal Encantado, Meu Primeiro Natal Bebê, Mesversário Bebê, Natal Bebê, Natal Tradicional, Mesversário Dourado, Mesversário Luxo e Meu Primeiro Natal Menina; e, em Super-Heróis, Capitão América, Homem-Aranha, Thor, Wolverine, Família Capitão América, Hulk, Pequena Sereia, Mickey e Minnie e Homem de Ferro. Cada card termina com “🦸 Quero esse tema”.
