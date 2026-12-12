@@ -37,3 +37,28 @@
 /* Na referência, dois cards ficam visíveis por vez dentro do modal. */
 .theme-card { flex-basis: 205px; }
 @media (max-width: 560px) { .theme-card { flex-basis: 182px; } }
+
+/* Ajuste de legibilidade solicitado: tipografia e controles ligeiramente maiores. */
+.hero h1 { font-size: clamp(48px, 4.35vw, 59px); }
+.hero-lead { font-size: clamp(24px, 2.35vw, 32px); }
+.hero-description { font-size: 16px; }
+.primary-cta { min-width: 268px; padding: 18px 23px; font-size: 14px; }
+.chat-title strong { font-size: 14px; }
+.chat-title span { font-size: 10px; }
+.message-bubble { font-size: 13px; padding: 11px 13px; }
+.quick-actions button { padding: 10px 13px; font-size: 11px; }
+.category-tabs button { padding: 8px 10px; font-size: 10px; }
+.theme-copy h3 { font-size: 12px; }
+.theme-copy p { font-size: 10px; }
+.theme-copy button { padding: 9px 6px; font-size: 10px; }
+.chat-input input { font-size: 13px; padding: 12px 13px; }
+.chat-input button { width: 38px; height: 38px; font-size: 18px; }
+@media (max-width: 560px) {
+  .hero h1 { font-size: 48px; }
+  .hero-lead { font-size: 24px; }
+  .hero-description { font-size: 14px; }
+  .primary-cta { min-width: 0; padding: 17px 21px; }
+  .message-bubble { font-size: 12px; }
+  .quick-actions button { font-size: 10px; padding: 9px 11px; }
+  .category-tabs button { font-size: 9px; }
+}
