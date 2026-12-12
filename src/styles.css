@@ -166,3 +166,14 @@
   75% { transform: translate3d(20px, -112vh, 0) rotate(5deg); }
   100% { transform: translate3d(-8px, -160vh, 0) rotate(-4deg); }
 }
+
+/* Balões permanecem cheios e chegam inteiros à borda superior antes de reiniciar. */
+.balloon { opacity: .94; }
+.balloon-second { opacity: .82; }
+@keyframes balloonFloat {
+  0% { transform: translate3d(0, 0, 0) rotate(-4deg); }
+  25% { transform: translate3d(24px, -25vh, 0) rotate(5deg); }
+  50% { transform: translate3d(-18px, -50vh, 0) rotate(-3deg); }
+  75% { transform: translate3d(20px, -75vh, 0) rotate(5deg); }
+  100% { transform: translate3d(-8px, calc(-100vh - 150px), 0) rotate(-4deg); }
+}
