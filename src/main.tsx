@@ -84,7 +84,7 @@ const packageOptions: PackageOption[] = [
 const PIX_CNPJ = '63.665.794/0001-22';
 
 function App() {
-  const [messages, setMessages] = useState<Message[]>(starterMessages);
+  const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
   const [showCatalog, setShowCatalog] = useState(false);
   const [activeCategory, setActiveCategory] = useState('birthday');
@@ -119,16 +119,20 @@ function App() {
       setMessages((current) => [...current, next[index]]);
       if (index + 1 < next.length) {
         setIsTyping(true);
-        const typingDelay = 5000 + Math.floor(Math.random() * 2001);
+        const typingDelay = 3000 + Math.floor(Math.random() * 2001);
         window.setTimeout(() => deliver(index + 1), typingDelay);
       } else {
         setIsTyping(false);
         after?.();
       }
     };
-    const firstTypingDelay = next.length ? 5000 + Math.floor(Math.random() * 2001) : 420;
+    const firstTypingDelay = next.length ? 3000 + Math.floor(Math.random() * 2001) : 420;
     window.setTimeout(() => deliver(0), firstTypingDelay);
   };
+
+  useEffect(() => {
+    delayedReply(starterMessages);
+  }, []);
 
   const sendMessage = (event?: FormEvent) => {
     event?.preventDefault();
@@ -243,7 +247,7 @@ function App() {
   };
 
   const restart = () => {
-    setMessages(starterMessages);
+    setMessages([]);
     setInput('');
     setShowCatalog(false);
     setCatalogAfterMessageId(null);
@@ -255,6 +259,7 @@ function App() {
     setPixCopied(false);
     setShowPackagesStandalone(false);
     setQuickActionSet('initial');
+    delayedReply(starterMessages);
   };
 
   return (
