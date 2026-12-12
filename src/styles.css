@@ -115,3 +115,9 @@
   .quick-actions button { font-size: 12px; padding: 11px 13px; }
   .category-tabs button { font-size: 11px; }
 }
+
+/* Headline reorganizada em blocos, com a transformação visualmente recuada. */
+.hero h1 .headline-accent { display: block; margin-left: .34em; }
+@media (max-width: 560px) {
+  .hero h1 .headline-accent { margin-left: 0; }
+}
