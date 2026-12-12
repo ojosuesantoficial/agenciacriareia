@@ -76,7 +76,7 @@ const starterMessages: Message[] = [
 const packageOptions: PackageOption[] = [
   { id: '10', photos: 10, price: 'R$ 34,90', description: 'Uma seleção especial para guardar esse momento. ❤️' },
   { id: '20', photos: 20, price: 'R$ 74,90', description: 'Mais cenas, mais aventuras e mais lembranças. ✨', featured: true },
-  { id: '30', photos: 30, price: 'R$ 99,90', description: 'A experiência completa para guardar cada detalhe. 💛' },
+  { id: '30', photos: 30, price: 'Consulte', description: 'A experiência completa para guardar cada detalhe. 💛' },
 ];
 
 const PIX_CNPJ = '63.665.794/0001-22';
