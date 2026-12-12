@@ -351,3 +351,9 @@
 @media (max-width: 950px) {
   .hero { padding-top: 45px; }
 }
+
+/* Headline com a segunda linha recuada conforme solicitado. */
+.hero h1 .headline-second-line { display: block; margin-left: .32em; color: inherit; white-space: nowrap; }
+@media (max-width: 560px) {
+  .hero h1 .headline-second-line { margin-left: .12em; }
+}
