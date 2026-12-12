@@ -150,3 +150,6 @@
 @media (prefers-reduced-motion: reduce) {
   .balloon { animation-duration: 30s; }
 }
+
+/* Segunda leva defasada: sempre há balões visíveis enquanto outra leva reinicia o percurso. */
+.balloon-second { opacity: .58; animation-delay: -10s; }
