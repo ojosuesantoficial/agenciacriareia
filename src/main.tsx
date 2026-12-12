@@ -7,7 +7,7 @@ type Message = { id: number; role: Role; text: string };
 type Theme = { title: string; description: string; image: string };
 type Category = { id: string; label: string; themes: Theme[] };
 
-const INSTAGRAM_URL = 'https://www.instagram.com/agenciacriare.online/';
+const INSTAGRAM_URL = 'https://ig.me/m/7eujosuesantos';
 const IMG = 'https://base44.app/api/apps/6ab4217d58387529925fb329/files/mp/public/6ab4217d58387529925fb329/';
 const HERO_IMG = 'https://media.base44.com/images/public/user_6ab1c216e96b1f831eae7c95/';
 
@@ -113,6 +113,7 @@ function App() {
 
   const chooseTheme = (theme: Theme) => {
     setMessages((current) => [...current, { id: Date.now(), role: 'user', text: '🦸 Quero esse tema' }]);
+    window.open(INSTAGRAM_URL, '_blank', 'noopener,noreferrer');
     delayedReply([{ id: Date.now() + 1, role: 'ai', text: `${theme.title} é uma escolha linda! Vamos criar essa aventura para vocês. ✨` }]);
   };
 
