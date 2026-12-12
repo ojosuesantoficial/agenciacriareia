@@ -122,14 +122,14 @@ function App() {
       setMessages((current) => [...current, next[index]]);
       if (index + 1 < next.length) {
         setIsTyping(true);
-        const typingDelay = 3000;
+        const typingDelay = 2000;
         window.setTimeout(() => deliver(index + 1), typingDelay);
       } else {
         setIsTyping(false);
         after?.();
       }
     };
-    const firstTypingDelay = next.length ? 3000 : 420;
+    const firstTypingDelay = next.length ? 2000 : 420;
     window.setTimeout(() => deliver(0), firstTypingDelay);
   };
 
