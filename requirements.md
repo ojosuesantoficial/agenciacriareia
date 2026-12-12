@@ -4,3 +4,12 @@
 O botão “🦸 Ver os temas” abre a mensagem “Agora vem a parte divertida. 😍” e, em seguida, “Escolha uma categoria e deslize para ver os temas que mais combinam com a festa:”. As categorias reais são “🎉 Aniversário Infantil”, “🦸 Super-Heróis”, “🎄 Natal” e “🎂 Mesversário”.
 
 A réplica agora usa os cards reais observados no site, com os títulos, descrições e imagens públicas correspondentes. Entre eles estão Mesversário, Aniversário, Natal, Mesversário Lilás, Mesversário Rosa, Meu Primeiro Natal, Natal Encantado, Meu Primeiro Natal Bebê, Mesversário Bebê, Natal Bebê, Natal Tradicional, Mesversário Dourado, Mesversário Luxo e Meu Primeiro Natal Menina; e, em Super-Heróis, Capitão América, Homem-Aranha, Thor, Wolverine, Família Capitão América, Hulk, Pequena Sereia, Mickey e Minnie e Homem de Ferro. Cada card termina com “🦸 Quero esse tema”.
+
+
+## Fluxo completo da Criare IA observado na referência (2026-12-12)
+
+O modal inicia com a saudação da Criare IA, a mensagem “Me conta uma coisa...” e a pergunta sobre o personagem ou universo favorito. Após “🦸 Ver os temas”, exibe “Agora vem a parte divertida. 😍”, a instrução de escolher uma categoria e o catálogo horizontal com Aniversário Infantil, Super-Heróis, Natal e Mesversário.
+
+Ao clicar em “🦸 Quero esse tema”, o card passa para “✓ Tema escolhido” e a conversa confirma “Aí sim! 😍”, informa o tema escolhido e pergunta quantas fotos o lead quer criar. A etapa seguinte apresenta os pacotes de 10 fotos por R$ 34,90, 20 fotos por R$ 74,90 como mais escolhido, 30 fotos e a opção de personalizar.
+
+Após a escolha do pacote, a IA confirma “Perfeito! ❤️”, informa que falta a foto da criança e orienta o PIX no valor do pacote. O cartão de pagamento mostra “PIX — CNPJ”, o CNPJ 63.665.794/0001-22, o titular Josué Ferreira Pereira dos Santos e o botão “Copiar PIX”. Depois da cópia, aparecem as ações “📎 Enviar comprovante” e “💬 Tenho uma dúvida”. No projeto Agência Criare, o envio do comprovante encaminha o lead ao Direct do Instagram 7eujosuesantos.

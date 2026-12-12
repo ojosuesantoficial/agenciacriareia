@@ -6,6 +6,7 @@ type Role = 'ai' | 'user';
 type Message = { id: number; role: Role; text: string };
 type Theme = { title: string; description: string; image: string };
 type Category = { id: string; label: string; themes: Theme[] };
+type PackageOption = { id: string; photos: number; price: string; description: string; featured?: boolean };
 
 const INSTAGRAM_URL = 'https://ig.me/m/7eujosuesantos';
 const IMG = 'https://base44.app/api/apps/6ab4217d58387529925fb329/files/mp/public/6ab4217d58387529925fb329/';
@@ -72,12 +73,24 @@ const starterMessages: Message[] = [
   { id: 3, role: 'ai', text: 'Qual é o personagem ou universo que faz os olhos do seu pequeno brilharem? 🥰' },
 ];
 
+const packageOptions: PackageOption[] = [
+  { id: '10', photos: 10, price: 'R$ 34,90', description: 'Uma seleção especial para guardar esse momento. ❤️' },
+  { id: '20', photos: 20, price: 'R$ 74,90', description: 'Mais cenas, mais aventuras e mais lembranças. ✨', featured: true },
+  { id: '30', photos: 30, price: 'R$ 99,90', description: 'A experiência completa para guardar cada detalhe. 💛' },
+];
+
+const PIX_CNPJ = '63.665.794/0001-22';
+
 function App() {
   const [messages, setMessages] = useState<Message[]>(starterMessages);
   const [input, setInput] = useState('');
   const [showCatalog, setShowCatalog] = useState(false);
   const [activeCategory, setActiveCategory] = useState('birthday');
   const [isTyping, setIsTyping] = useState(false);
+  const [selectedTheme, setSelectedTheme] = useState<Theme | null>(null);
+  const [selectedPackage, setSelectedPackage] = useState<PackageOption | null>(null);
+  const [showPayment, setShowPayment] = useState(false);
+  const [pixCopied, setPixCopied] = useState(false);
 
   const activeThemes = categories.find((category) => category.id === activeCategory)?.themes ?? [];
 
@@ -112,10 +125,37 @@ function App() {
   };
 
   const chooseTheme = (theme: Theme) => {
+    setSelectedTheme(theme);
     setMessages((current) => [...current, { id: Date.now(), role: 'user', text: '🦸 Quero esse tema' }]);
-    window.open(INSTAGRAM_URL, '_blank', 'noopener,noreferrer');
-    delayedReply([{ id: Date.now() + 1, role: 'ai', text: `${theme.title} é uma escolha linda! Vamos criar essa aventura para vocês. ✨` }]);
+    delayedReply([
+      { id: Date.now() + 1, role: 'ai', text: 'Aí sim! 😍' },
+      { id: Date.now() + 2, role: 'ai', text: `Você escolheu o tema ${theme.title}.` },
+      { id: Date.now() + 3, role: 'ai', text: 'Agora vamos escolher quantas fotos você quer criar. 📸' },
+      { id: Date.now() + 4, role: 'ai', text: 'Quantas aventuras você quer guardar desse dia?' },
+    ]);
   };
+
+  const choosePackage = (option: PackageOption) => {
+    setSelectedPackage(option);
+    setMessages((current) => [...current, { id: Date.now(), role: 'user', text: `📸 Quero ${option.photos} fotos` }]);
+    setShowPayment(false);
+    setPixCopied(false);
+    delayedReply([
+      { id: Date.now() + 1, role: 'ai', text: 'Perfeito! ❤️' },
+      { id: Date.now() + 2, role: 'ai', text: 'Agora falta só uma coisa para começarmos a transformar esse momento em fotos incríveis...' },
+      { id: Date.now() + 3, role: 'ai', text: 'A foto da criança. 🥰' },
+      { id: Date.now() + 4, role: 'ai', text: `Para confirmar seu pedido, faça o PIX no valor de ${option.price}.` },
+    ], () => setShowPayment(true));
+  };
+
+  const copyPix = async () => {
+    try { await navigator.clipboard.writeText(PIX_CNPJ); } catch { /* fallback visual para navegadores sem clipboard */ }
+    setPixCopied(true);
+    setMessages((current) => [...current, { id: Date.now(), role: 'user', text: '📋 PIX copiado! ✅' }]);
+    delayedReply([{ id: Date.now() + 1, role: 'ai', text: 'Assim que realizar o pagamento, envie o comprovante para continuarmos. ❤️' }]);
+  };
+
+  const sendProof = () => window.open(INSTAGRAM_URL, '_blank', 'noopener,noreferrer');
 
   const showHow = () => {
     setMessages((current) => [...current, { id: Date.now(), role: 'user', text: '📸 Quero saber como funciona' }]);
@@ -136,6 +176,10 @@ function App() {
     setShowCatalog(false);
     setActiveCategory('birthday');
     setIsTyping(false);
+    setSelectedTheme(null);
+    setSelectedPackage(null);
+    setShowPayment(false);
+    setPixCopied(false);
   };
 
   return (
@@ -144,7 +188,7 @@ function App() {
       <div className="balloon-field" aria-hidden="true"><span className="balloon balloon-purple" /><span className="balloon balloon-blue" /><span className="balloon balloon-yellow" /><span className="balloon balloon-pink" /><span className="balloon balloon-green" /><span className="balloon balloon-orange" /><span className="balloon balloon-cyan" /><span className="balloon balloon-purple balloon-second" /><span className="balloon balloon-blue balloon-second" /><span className="balloon balloon-yellow balloon-second" /><span className="balloon balloon-pink balloon-second" /><span className="balloon balloon-green balloon-second" /><span className="balloon balloon-orange balloon-second" /><span className="balloon balloon-cyan balloon-second" /></div>
       <section className="hero" id="top">
         <div className="hero-copy"><div className="brand-pill">✧ <span>AGÊNCIA CRIARE</span></div><h1>E o aniversário do seu<br className="desktop-break" /> filho <span>está chegando?</span></h1><p className="hero-lead">Transforme seus momentos simples em uma <span>história real.</span></p><p className="hero-description">Ensaios temáticos criados com inteligência artificial: seu filho dentro do universo que ele mais ama, sem sair de casa.</p><div className="hero-actions"><a className="primary-cta" href={INSTAGRAM_URL} target="_blank" rel="noreferrer"><span>✨ Quero criar essa aventura</span><b>↗</b></a></div></div>
-        <div className="chat-column"><section className="chat-card" aria-label="Atendimento Criare IA"><div className="chat-head"><div className="chat-avatar">✦</div><div className="chat-title"><strong>Criare IA</strong><span><i /> Online agora&nbsp;&nbsp; Atendimento Agência Criare</span></div><button className="restart-button" onClick={restart} aria-label="Reiniciar conversa">↻</button></div><div className="chat-body" aria-live="polite">{messages.map((message) => <div key={message.id} className={`message-row ${message.role}`}><div className="message-bubble">{message.text}</div></div>)}{isTyping && <div className="message-row ai"><div className="message-bubble typing"><span /><span /><span /></div></div>}{showCatalog && !isTyping && <div className="catalog"><div className="category-tabs">{categories.map((category) => <button className={activeCategory === category.id ? 'active' : ''} key={category.id} onClick={() => setActiveCategory(category.id)}>{category.label}</button>)}</div><div className="theme-carousel">{activeThemes.map((theme) => <article className="theme-card" key={theme.title}><img src={theme.image} alt={theme.title} /><div className="theme-copy"><h3>{theme.title}</h3><p>{theme.description}</p><button onClick={() => chooseTheme(theme)}>🦸 Quero esse tema</button></div></article>)}</div><div className="carousel-hint">‹ <span>deslize para ver mais temas</span> ›</div></div>}{!isTyping && !showCatalog && <div className="quick-actions"><button onClick={showThemeList}>🦸 Ver os temas</button><button onClick={showHow}>📸 Quero saber como funciona</button><button onClick={showQuestion}>💬 Tenho uma dúvida</button></div>}</div><form className="chat-input" onSubmit={sendMessage}><input value={input} onChange={(event) => setInput(event.target.value)} placeholder="Escreva sua mensagem..." aria-label="Escreva sua mensagem" /><button type="submit" aria-label="Enviar" disabled={!input.trim() || isTyping}>➤</button></form></section></div>
+        <div className="chat-column"><section className="chat-card" aria-label="Atendimento Criare IA"><div className="chat-head"><div className="chat-avatar">✦</div><div className="chat-title"><strong>Criare IA</strong><span><i /> Online agora&nbsp;&nbsp; Atendimento Agência Criare</span></div><button className="restart-button" onClick={restart} aria-label="Reiniciar conversa">↻</button></div><div className="chat-body" aria-live="polite">{messages.map((message) => <div key={message.id} className={`message-row ${message.role}`}><div className="message-bubble">{message.text}</div></div>)}{isTyping && <div className="message-row ai"><div className="message-bubble typing"><span /><span /><span /></div></div>}{showCatalog && !isTyping && <div className="catalog"><div className="category-tabs">{categories.map((category) => <button className={activeCategory === category.id ? 'active' : ''} key={category.id} onClick={() => setActiveCategory(category.id)}>{category.label}</button>)}</div><div className="theme-carousel">{activeThemes.map((theme) => <article className={`theme-card ${selectedTheme?.title === theme.title ? 'chosen' : ''}`} key={theme.title}><img src={theme.image} alt={theme.title} /><div className="theme-copy"><h3>{theme.title}</h3><p>{theme.description}</p><button onClick={() => chooseTheme(theme)}>{selectedTheme?.title === theme.title ? '✓ Tema escolhido' : '🦸 Quero esse tema'}</button></div></article>)}</div><div className="carousel-hint">‹ <span>deslize para ver mais temas</span> ›</div></div>}{selectedTheme && !isTyping && <div className="package-flow"><div className="package-grid">{packageOptions.map((option) => <article className={`package-card ${option.featured ? 'featured' : ''} ${selectedPackage?.id === option.id ? 'chosen' : ''}`} key={option.id}>{option.featured && <span className="package-badge">Mais escolhido</span>}<strong>{option.photos}</strong><small>fotos</small><b>{option.price}</b><p>{option.description}</p><button onClick={() => choosePackage(option)}>{selectedPackage?.id === option.id ? '✓ Escolhido' : `Quero ${option.photos} fotos`}</button></article>)}</div><button className="custom-package" onClick={() => showQuestion()}>🛠️ Quero personalizar</button></div>}{showPayment && selectedPackage && !isTyping && <div className="payment-flow"><div className="payment-card"><div className="payment-label">PIX — CNPJ <strong>{selectedPackage.price}</strong></div><b className="payment-cnpj">{PIX_CNPJ}</b><small>Titular: Josué Ferreira Pereira dos Santos</small><button onClick={copyPix}>{pixCopied ? '✓ PIX copiado! ✅' : '▣ Copiar PIX'}</button></div>{pixCopied && <div className="quick-actions payment-actions"><button onClick={sendProof}>📎 Enviar comprovante</button><button onClick={showQuestion}>💬 Tenho uma dúvida</button></div>}</div>}{!isTyping && !showCatalog && <div className="quick-actions"><button onClick={showThemeList}>🦸 Ver os temas</button><button onClick={showHow}>📸 Quero saber como funciona</button><button onClick={showQuestion}>💬 Tenho uma dúvida</button></div>}</div><form className="chat-input" onSubmit={sendMessage}><input value={input} onChange={(event) => setInput(event.target.value)} placeholder="Escreva sua mensagem..." aria-label="Escreva sua mensagem" /><button type="submit" aria-label="Enviar" disabled={!input.trim() || isTyping}>➤</button></form></section></div>
       </section>
       <footer className="footer"><div><strong>Agência Criare</strong><span>Agência Matriz: Josué Ferreira Pereira dos Santos</span><span>CNPJ: 63.665.794/0001-22</span></div><div className="footer-right"><a href="#top">agenciacriare.online</a><nav><a href="#termos">Termos de Uso</a><a href="#privacidade">Política de Privacidade</a><a href="#reembolso">Política de Reembolso</a></nav><small>© 2026 Agência Criare. Todos os direitos reservados.</small></div></footer>
     </main>

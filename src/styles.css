@@ -177,3 +177,36 @@
   75% { transform: translate3d(20px, -75vh, 0) rotate(5deg); }
   100% { transform: translate3d(-8px, calc(-100vh - 150px), 0) rotate(-4deg); }
 }
+
+/* Fluxo completo de conversão: pacotes, PIX, CNPJ e comprovante. */
+.package-flow { margin-top: 10px; padding: 8px 3px 4px 28px; animation: pop .3s ease both; }
+.package-grid { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 2px 0 8px; }
+.package-grid::-webkit-scrollbar { display: none; }
+.package-card { position: relative; flex: 0 0 148px; min-height: 190px; padding: 14px 11px 10px; border: 1px solid #dfe5f0; border-radius: 13px; background: #fff; color: #1b2948; box-shadow: 0 3px 10px rgba(43,58,109,.08); }
+.package-card.featured { color: #fff; background: linear-gradient(145deg, #0a5a9e, #0a83ba); border-color: #0873b0; }
+.package-card.chosen { outline: 3px solid #ffda38; }
+.package-card strong { display: inline-block; font-size: 31px; line-height: 1; }
+.package-card small { margin-left: 4px; color: #8a94a8; font-size: 10px; }
+.package-card.featured small { color: rgba(255,255,255,.74); }
+.package-card b { display: block; margin-top: 5px; color: #0d69a9; font-size: 16px; }
+.package-card.featured b { color: #ffe24b; }
+.package-card p { min-height: 42px; margin: 8px 0; color: #68738a; font-size: 9px; line-height: 1.35; }
+.package-card.featured p { color: rgba(255,255,255,.82); }
+.package-card button, .custom-package { width: 100%; border: 0; border-radius: 99px; padding: 9px 5px; color: #fff; background: #075f9e; font-size: 10px; font-weight: 700; cursor: pointer; }
+.package-card.featured button { color: #12609b; background: #fff; }
+.package-badge { position: absolute; top: 8px; right: 8px; padding: 3px 6px; border-radius: 99px; color: #1f4770; background: #ffe344; font-size: 7px; font-weight: 800; }
+.custom-package { width: auto; margin-top: 2px; padding: 9px 13px; color: #586078; background: #fff; border: 1px solid #d5dbea; }
+.payment-flow { margin: 8px 3px 4px 28px; animation: pop .3s ease both; }
+.payment-card { padding: 12px; border: 1px solid #dfe5f0; border-radius: 14px; background: #fff; color: #1c3153; box-shadow: 0 3px 12px rgba(43,58,109,.08); }
+.payment-label { display: flex; justify-content: space-between; margin-bottom: 10px; color: #0b679f; font-size: 10px; font-weight: 800; }
+.payment-label strong { color: #a27810; background: #fff2b4; border-radius: 99px; padding: 3px 6px; }
+.payment-cnpj { display: block; font-size: 19px; letter-spacing: .02em; }
+.payment-card small { display: block; margin: 6px 0 10px; color: #778196; font-size: 9px; }
+.payment-card button { width: 100%; border: 0; border-radius: 99px; padding: 10px; color: #fff; background: #0873ad; font-size: 11px; font-weight: 800; cursor: pointer; }
+.payment-card button:hover { background: #07588b; }
+.payment-actions { justify-content: flex-start; margin-top: 8px; }
+@media (max-width: 560px) {
+  .package-flow, .payment-flow { padding-left: 4px; margin-left: 0; }
+  .package-card { flex-basis: 145px; }
+  .payment-cnpj { font-size: 17px; }
+}
