@@ -210,3 +210,7 @@
   .package-card { flex-basis: 145px; }
   .payment-cnpj { font-size: 17px; }
 }
+
+/* O catálogo é uma etapa própria da storyline, nunca um item lateral do balão. */
+.message-row:has(.catalog) { display: block; }
+.message-row:has(.catalog) .catalog { width: 100%; }
