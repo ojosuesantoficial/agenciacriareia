@@ -214,3 +214,13 @@
 /* O catálogo é uma etapa própria da storyline, nunca um item lateral do balão. */
 .message-row:has(.catalog) { display: block; }
 .message-row:has(.catalog) .catalog { width: 100%; }
+
+/* Fundo roxo com movimento contínuo; os balões mantêm o corpo cheio até o topo. */
+.site-shell { background-size: 180% 180%; animation: gradientDrift 24s ease-in-out infinite alternate; }
+.balloon { opacity: .72; transform-origin: center center; will-change: transform; }
+.balloon-second { opacity: .58; }
+@keyframes gradientDrift {
+  0% { background-position: 0% 0%; }
+  50% { background-position: 55% 35%; }
+  100% { background-position: 100% 100%; }
+}
