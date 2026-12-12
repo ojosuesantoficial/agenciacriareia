@@ -76,7 +76,7 @@ const starterMessages: Message[] = [
 const packageOptions: PackageOption[] = [
   { id: '10', photos: 10, price: 'R$ 34,90', description: 'Uma seleção especial para guardar esse momento. ❤️' },
   { id: '20', photos: 20, price: 'R$ 74,90', description: 'Mais cenas, mais aventuras e mais lembranças. ✨', featured: true },
-  { id: '30', photos: 30, price: 'Consulte', description: 'A experiência completa para guardar cada detalhe. 💛' },
+  { id: '30', photos: 30, price: 'R$ 104,90', description: 'Para transformar a festa em uma verdadeira coleção de aventuras. 🦸' },
 ];
 
 const PIX_CNPJ = '63.665.794/0001-22';
@@ -91,6 +91,8 @@ function App() {
   const [selectedPackage, setSelectedPackage] = useState<PackageOption | null>(null);
   const [showPayment, setShowPayment] = useState(false);
   const [pixCopied, setPixCopied] = useState(false);
+  const [quickActionSet, setQuickActionSet] = useState<'initial' | 'faq' | 'postHow' | 'postFaq' | 'payment'>('initial');
+  const [showPackagesStandalone, setShowPackagesStandalone] = useState(false);
   const chatBodyRef = useRef<HTMLDivElement>(null);
 
   const activeThemes = categories.find((category) => category.id === activeCategory)?.themes ?? [];
@@ -119,13 +121,15 @@ function App() {
     setMessages((current) => [...current, { id: Date.now(), role: 'user', text }]);
     setInput('');
     delayedReply([
-      { id: Date.now() + 1, role: 'ai', text: 'Amei essa ideia! ✨ Esse universo pode virar uma aventura incrível.' },
-      { id: Date.now() + 2, role: 'ai', text: 'Quer ver alguns temas ou prefere saber como funciona?' },
-    ]);
+      { id: Date.now() + 1, role: 'ai', text: 'Ahhh, então já consigo imaginar a carinha dele vendo uma foto assim. 😍🎀' },
+      { id: Date.now() + 2, role: 'ai', text: 'Agora imagina ele aparecendo em uma cena de aventura, como se tivesse acabado de entrar nesse universo...' },
+      { id: Date.now() + 3, role: 'ai', text: 'Quer ver os temas que podemos criar?' },
+    ], () => setQuickActionSet('postFaq'));
   };
 
   const showThemeList = () => {
     setMessages((current) => [...current, { id: Date.now(), role: 'user', text: '🦸 Ver os temas' }]);
+    setQuickActionSet('initial');
     setShowCatalog(false);
     delayedReply([
       { id: Date.now() + 1, role: 'ai', text: 'Agora vem a parte divertida. 😍' },
@@ -135,7 +139,8 @@ function App() {
 
   const chooseTheme = (theme: Theme) => {
     setSelectedTheme(theme);
-    setMessages((current) => [...current, { id: Date.now(), role: 'user', text: '🦸 Quero esse tema' }]);
+    setQuickActionSet('initial');
+    setMessages((current) => [...current, { id: Date.now(), role: 'user', text: `🦸 Quero o tema ${theme.title}` }]);
     delayedReply([
       { id: Date.now() + 1, role: 'ai', text: 'Aí sim! 😍' },
       { id: Date.now() + 2, role: 'ai', text: `Você escolheu o tema ${theme.title}.` },
@@ -146,6 +151,17 @@ function App() {
 
   const choosePackage = (option: PackageOption) => {
     setSelectedPackage(option);
+    setQuickActionSet('payment');
+    if (!selectedTheme) {
+      setSelectedPackage(null);
+      setShowPackagesStandalone(false);
+      setMessages((current) => [...current, { id: Date.now(), role: 'user', text: `📸 ${option.photos ? `Quero ${option.photos} fotos` : 'Quero personalizar'}` }]);
+      delayedReply([
+        { id: Date.now() + 1, role: 'ai', text: 'Ótima escolha! ✨' },
+        { id: Date.now() + 2, role: 'ai', text: 'Agora me conta: qual dessas aventuras você consegue imaginar seu pequeno vivendo?' },
+      ], () => setShowCatalog(true));
+      return;
+    }
     setMessages((current) => [...current, { id: Date.now(), role: 'user', text: `📸 Quero ${option.photos} fotos` }]);
     setShowPayment(false);
     setPixCopied(false);
@@ -160,23 +176,49 @@ function App() {
   const copyPix = async () => {
     try { await navigator.clipboard.writeText(PIX_CNPJ); } catch { /* fallback visual para navegadores sem clipboard */ }
     setPixCopied(true);
-    setMessages((current) => [...current, { id: Date.now(), role: 'user', text: '📋 PIX copiado! ✅' }]);
-    delayedReply([{ id: Date.now() + 1, role: 'ai', text: 'Assim que realizar o pagamento, envie o comprovante para continuarmos. ❤️' }]);
+    setQuickActionSet('payment');
+    delayedReply([{ id: Date.now() + 1, role: 'ai', text: 'Assim que realizar o pagamento, envie o comprovante aqui para continuarmos. ❤️' }]);
   };
 
   const sendProof = () => window.open(INSTAGRAM_URL, '_blank', 'noopener,noreferrer');
 
   const showHow = () => {
+    setQuickActionSet('postHow');
     setMessages((current) => [...current, { id: Date.now(), role: 'user', text: '📸 Quero saber como funciona' }]);
-    delayedReply([
-      { id: Date.now() + 1, role: 'ai', text: 'É simples: você escolhe um universo e envia algumas fotos.' },
-      { id: Date.now() + 2, role: 'ai', text: 'A nossa equipe cria um ensaio temático exclusivo, com inteligência artificial e muito carinho. ✨' },
-    ]);
+    delayedReply([{ id: Date.now() + 1, role: 'ai', text: 'É simples! Você escolhe o tema, escolhe seu pacote, envia uma foto da criança e nós criamos as imagens com inteligência artificial, colocando a criança em cenas incríveis relacionadas ao tema escolhido. ✨' }]);
   };
 
   const showQuestion = () => {
+    setQuickActionSet('faq');
     setMessages((current) => [...current, { id: Date.now(), role: 'user', text: '💬 Tenho uma dúvida' }]);
-    delayedReply([{ id: Date.now() + 1, role: 'ai', text: 'Claro! Escreva sua dúvida aqui embaixo que eu te ajudo.' }]);
+    delayedReply([
+      { id: Date.now() + 1, role: 'ai', text: 'Claro! Pode perguntar. 😊' },
+      { id: Date.now() + 2, role: 'ai', text: 'Separei as dúvidas mais comuns por aqui:' },
+    ]);
+  };
+
+  const answerFaq = (question: string, answer: string) => {
+    setQuickActionSet('postFaq');
+    setMessages((current) => [...current, { id: Date.now(), role: 'user', text: question }]);
+    delayedReply([{ id: Date.now() + 1, role: 'ai', text: answer }]);
+  };
+  const showPrices = () => {
+    setQuickActionSet('postFaq');
+    setMessages((current) => [...current, { id: Date.now(), role: 'user', text: 'Quanto custa?' }]);
+    delayedReply([
+      { id: Date.now() + 1, role: 'ai', text: 'Temos pacotes para todos os tamanhos de aventura, todos pensados com muito carinho. ❤️' },
+      { id: Date.now() + 2, role: 'ai', text: 'Quantas aventuras você quer guardar desse dia?' },
+    ], () => setShowPackagesStandalone(true));
+  };
+
+  const showThemesFromAction = () => {
+    setMessages((current) => [...current, { id: Date.now(), role: 'user', text: '✨ Ver temas' }]);
+    setQuickActionSet('initial');
+    setShowCatalog(false);
+    delayedReply([
+      { id: Date.now() + 1, role: 'ai', text: 'Agora vem a parte divertida. 😍' },
+      { id: Date.now() + 2, role: 'ai', text: 'Escolha uma categoria e deslize para ver os temas que mais combinam com a festa:' },
+    ], () => setShowCatalog(true));
   };
 
   const restart = () => {
@@ -189,6 +231,8 @@ function App() {
     setSelectedPackage(null);
     setShowPayment(false);
     setPixCopied(false);
+    setShowPackagesStandalone(false);
+    setQuickActionSet('initial');
   };
 
   return (
@@ -197,7 +241,10 @@ function App() {
       <div className="balloon-field" aria-hidden="true"><span className="balloon balloon-purple" /><span className="balloon balloon-blue" /><span className="balloon balloon-yellow" /><span className="balloon balloon-pink" /><span className="balloon balloon-green" /><span className="balloon balloon-orange" /><span className="balloon balloon-cyan" /><span className="balloon balloon-purple balloon-second" /><span className="balloon balloon-blue balloon-second" /><span className="balloon balloon-yellow balloon-second" /><span className="balloon balloon-pink balloon-second" /><span className="balloon balloon-green balloon-second" /><span className="balloon balloon-orange balloon-second" /><span className="balloon balloon-cyan balloon-second" /></div>
       <section className="hero" id="top">
         <div className="hero-copy"><div className="brand-pill">✧ <span>AGÊNCIA CRIARE</span></div><h1>E o aniversário do seu<br className="desktop-break" /> filho <span>está chegando?</span></h1><p className="hero-lead">Transforme seus momentos simples em uma <span>história real.</span></p><p className="hero-description">Ensaios temáticos criados com inteligência artificial: seu filho dentro do universo que ele mais ama, sem sair de casa.</p><div className="hero-actions"><a className="primary-cta" href={INSTAGRAM_URL} target="_blank" rel="noreferrer"><span>✨ Quero criar essa aventura</span><b>↗</b></a></div></div>
-        <div className="chat-column"><section className="chat-card" aria-label="Atendimento Criare IA"><div className="chat-head"><div className="chat-avatar">✦</div><div className="chat-title"><strong>Criare IA</strong><span><i /> Online agora&nbsp;&nbsp; Atendimento Agência Criare</span></div><button className="restart-button" onClick={restart} aria-label="Reiniciar conversa">↻</button></div><div className="chat-body" ref={chatBodyRef} aria-live="polite">{messages.map((message) => <div key={message.id} className={`message-row ${message.role}`}><div className="message-bubble">{message.text}</div></div>)}{isTyping && <div className="message-row ai"><div className="message-bubble typing"><span /><span /><span /></div></div>}{showCatalog && !isTyping && <div className="catalog"><div className="category-tabs">{categories.map((category) => <button className={activeCategory === category.id ? 'active' : ''} key={category.id} onClick={() => setActiveCategory(category.id)}>{category.label}</button>)}</div><div className="theme-carousel">{activeThemes.map((theme) => <article className={`theme-card ${selectedTheme?.title === theme.title ? 'chosen' : ''}`} key={theme.title}><img src={theme.image} alt={theme.title} /><div className="theme-copy"><h3>{theme.title}</h3><p>{theme.description}</p><button onClick={() => chooseTheme(theme)}>{selectedTheme?.title === theme.title ? '✓ Tema escolhido' : '🦸 Quero esse tema'}</button></div></article>)}</div><div className="carousel-hint">‹ <span>deslize para ver mais temas</span> ›</div></div>}{selectedTheme && !isTyping && <div className="package-flow"><div className="package-grid">{packageOptions.map((option) => <article className={`package-card ${option.featured ? 'featured' : ''} ${selectedPackage?.id === option.id ? 'chosen' : ''}`} key={option.id}>{option.featured && <span className="package-badge">Mais escolhido</span>}<strong>{option.photos}</strong><small>fotos</small><b>{option.price}</b><p>{option.description}</p><button onClick={() => choosePackage(option)}>{selectedPackage?.id === option.id ? '✓ Escolhido' : `Quero ${option.photos} fotos`}</button></article>)}</div><button className="custom-package" onClick={() => showQuestion()}>🛠️ Quero personalizar</button></div>}{showPayment && selectedPackage && !isTyping && <div className="payment-flow"><div className="payment-card"><div className="payment-label">PIX — CNPJ <strong>{selectedPackage.price}</strong></div><b className="payment-cnpj">{PIX_CNPJ}</b><small>Titular: Josué Ferreira Pereira dos Santos</small><button onClick={copyPix}>{pixCopied ? '✓ PIX copiado! ✅' : '▣ Copiar PIX'}</button></div>{pixCopied && <div className="quick-actions payment-actions"><button onClick={sendProof}>📎 Enviar comprovante</button><button onClick={showQuestion}>💬 Tenho uma dúvida</button></div>}</div>}{!isTyping && !showCatalog && <div className="quick-actions"><button onClick={showThemeList}>🦸 Ver os temas</button><button onClick={showHow}>📸 Quero saber como funciona</button><button onClick={showQuestion}>💬 Tenho uma dúvida</button></div>}</div><form className="chat-input" onSubmit={sendMessage}><input value={input} onChange={(event) => setInput(event.target.value)} placeholder="Escreva sua mensagem..." aria-label="Escreva sua mensagem" /><button type="submit" aria-label="Enviar" disabled={!input.trim() || isTyping}>➤</button></form></section></div>
+        <div className="chat-column"><section className="chat-card" aria-label="Atendimento Criare IA"><div className="chat-head"><div className="chat-avatar">✦</div><div className="chat-title"><strong>Criare IA</strong><span><i /> Online agora&nbsp;&nbsp; Atendimento Agência Criare</span></div><button className="restart-button" onClick={restart} aria-label="Reiniciar conversa">↻</button></div><div className="chat-body" ref={chatBodyRef} aria-live="polite">{messages.map((message) => <div key={message.id} className={`message-row ${message.role}`}><div className="message-bubble">{message.text}</div></div>)}{isTyping && <div className="message-row ai"><div className="message-bubble typing"><span /><span /><span /></div></div>}{showCatalog && !isTyping && <div className="catalog"><div className="category-tabs">{categories.map((category) => <button className={activeCategory === category.id ? 'active' : ''} key={category.id} onClick={() => setActiveCategory(category.id)}>{category.label}</button>)}</div><div className="theme-carousel">{activeThemes.map((theme) => <article className={`theme-card ${selectedTheme?.title === theme.title ? 'chosen' : ''}`} key={theme.title}><img src={theme.image} alt={theme.title} /><div className="theme-copy"><h3>{theme.title}</h3><p>{theme.description}</p><button onClick={() => chooseTheme(theme)}>{selectedTheme?.title === theme.title ? '✓ Tema escolhido' : '🦸 Quero esse tema'}</button></div></article>)}</div><div className="carousel-hint">‹ <span>deslize para ver mais temas</span> ›</div></div>}{(selectedTheme || showPackagesStandalone) && !isTyping && <div className="package-flow"><div className="package-grid">{packageOptions.map((option) => <article className={`package-card ${option.featured ? 'featured' : ''} ${selectedPackage?.id === option.id ? 'chosen' : ''}`} key={option.id}>{option.featured && <span className="package-badge">Mais escolhido</span>}<strong>{option.photos}</strong><small>fotos</small><b>{option.price}</b><p>{option.description}</p><button onClick={() => choosePackage(option)}>{selectedPackage?.id === option.id ? '✓ Escolhido' : `Quero ${option.photos} fotos`}</button></article>)}</div><button className="custom-package" onClick={() => showQuestion()}>🛠️ Quero personalizar</button></div>}{showPayment && selectedPackage && !isTyping && <div className="payment-flow"><div className="payment-card"><div className="payment-label">PIX — CNPJ <strong>{selectedPackage.price}</strong></div><b className="payment-cnpj">{PIX_CNPJ}</b><small>Titular: Josué Ferreira Pereira dos Santos</small><button onClick={copyPix}>{pixCopied ? '✓ PIX copiado! ✅' : '▣ Copiar PIX'}</button></div>{pixCopied && quickActionSet === 'payment' && <div className="quick-actions payment-actions"><button onClick={sendProof}>📎 Enviar comprovante</button><button onClick={showQuestion}>💬 Tenho uma dúvida</button></div>}</div>}{!isTyping && !showCatalog && !selectedTheme && !selectedPackage && !showPackagesStandalone && quickActionSet === 'initial' && <div className="quick-actions"><button onClick={showThemeList}>🦸 Ver os temas</button><button onClick={showHow}>📸 Quero saber como funciona</button><button onClick={showQuestion}>💬 Tenho uma dúvida</button></div>}
+{!isTyping && !showCatalog && !selectedTheme && !selectedPackage && !showPackagesStandalone && quickActionSet === 'postFaq' && <div className="quick-actions"><button onClick={showThemesFromAction}>✨ Ver temas</button></div>}
+{!isTyping && !showCatalog && !selectedTheme && !selectedPackage && !showPackagesStandalone && quickActionSet === 'postHow' && <div className="quick-actions"><button onClick={showThemesFromAction}>✨ Ver temas</button><button onClick={showQuestion}>💬 Tenho outra dúvida</button></div>}
+{!isTyping && !showCatalog && !selectedTheme && !selectedPackage && !showPackagesStandalone && quickActionSet === 'faq' && <div className="quick-actions faq-actions"><button onClick={() => answerFaq('Como funciona?', 'É simples! Você escolhe o tema, escolhe seu pacote, envia uma foto da criança e nós criamos as imagens com inteligência artificial, colocando a criança em cenas incríveis relacionadas ao tema escolhido. ✨')}>Como funciona?</button><button onClick={() => answerFaq('Precisa ser foto profissional?', 'Não! 😊 Uma foto nítida, com o rosto visível e boa iluminação já pode funcionar muito bem.')}>Precisa ser foto profissional?</button><button onClick={() => answerFaq('Posso escolher o personagem?', 'Sim! ❤️ Você pode escolher entre os temas disponíveis no nosso catálogo.')}>Posso escolher o personagem?</button><button onClick={showPrices}>Quanto custa?</button><button onClick={() => answerFaq('Qual é o PIX?', `PIX — CNPJ: ${PIX_CNPJ}`)}>Qual é o PIX?</button><button onClick={() => answerFaq('Posso fazer mais de um tema?', 'Cada pedido é feito com um tema. 😊 Se quiser outro universo, é só fazer um novo pedido aqui mesmo na conversa. ❤️')}>Posso fazer mais de um tema?</button><button onClick={() => { setMessages((current) => [...current, { id: Date.now(), role: 'user', text: 'Falar com uma pessoa' }]); delayedReply([{ id: Date.now() + 1, role: 'ai', text: 'Claro! ❤️ Vou te encaminhar para nossa equipe continuar seu atendimento.' }]); window.open(INSTAGRAM_URL, '_blank', 'noopener,noreferrer'); }}>Falar com uma pessoa</button></div>}</div><form className="chat-input" onSubmit={sendMessage}><input value={input} onChange={(event) => setInput(event.target.value)} placeholder="Escreva sua mensagem..." aria-label="Escreva sua mensagem" /><button type="submit" aria-label="Enviar" disabled={!input.trim() || isTyping}>➤</button></form></section></div>
       </section>
       <footer className="footer"><div><strong>Agência Criare</strong><span>Agência Matriz: Josué Ferreira Pereira dos Santos</span><span>CNPJ: 63.665.794/0001-22</span></div><div className="footer-right"><a href="#top">agenciacriare.online</a><nav><a href="#termos">Termos de Uso</a><a href="#privacidade">Política de Privacidade</a><a href="#reembolso">Política de Reembolso</a></nav><small>© 2026 Agência Criare. Todos os direitos reservados.</small></div></footer>
     </main>
