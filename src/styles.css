@@ -266,3 +266,11 @@
 .package-card p { min-height: 58px; font-size: 10px; }
 .package-card button { padding: 11px 6px; font-size: 11px; }
 @media (max-width: 560px) { .package-card { flex-basis: 158px; min-height: 220px; } }
+
+/* Movimento mais perceptível no fundo, sem interferir na leitura do modal. */
+.site-shell::after { content: ''; position: absolute; inset: -24%; z-index: 0; pointer-events: none; opacity: .28; background: radial-gradient(circle at 18% 28%, rgba(77, 197, 255, .38), transparent 22%), radial-gradient(circle at 78% 58%, rgba(255, 220, 74, .28), transparent 24%), radial-gradient(circle at 48% 92%, rgba(255, 74, 180, .35), transparent 28%); filter: blur(8px); animation: backgroundAurora 11s ease-in-out infinite alternate; }
+@keyframes backgroundAurora {
+  0% { transform: translate3d(-5%, 2%, 0) scale(.96) rotate(-2deg); }
+  50% { transform: translate3d(4%, -4%, 0) scale(1.08) rotate(2deg); }
+  100% { transform: translate3d(-2%, 5%, 0) scale(1) rotate(-1deg); }
+}
