@@ -1,29 +1,29 @@
 # Requisitos do produto — Agência Criare
 
 ## Objetivo
-Criar a landing page do agenciacriare.online inspirada fielmente na referência fornecida, com uma apresentação editorial escura e uma Criare IA que conduz o lead por um atendimento inicial.
+Criar uma réplica visual fiel da página de referência fornecida em `agenciacriareonline.base44.app`, preservando a composição colorida, o headline, o CTA e o modal Criare IA.
 
-## Requisitos visuais
-- Headline principal no lado esquerdo.
-- Subheadlines e texto de apoio abaixo da headline.
-- CTA principal com link externo para o Instagram da Agência Criare.
-- Painel Criare IA à direita, com indicador de atendimento online.
-- Paleta escura com creme e verde-lima como cor de assinatura.
-- Rodapé institucional com nome da agência, titular, CNPJ e links legais.
-- Layout responsivo para desktop e mobile.
+## Identidade visual
+A página deve usar um fundo vibrante em gradiente roxo, azul, magenta, rosa e laranja, com confetes e formas coloridas. O headline deve ser branco com o trecho “está chegando?” em amarelo. O CTA deve ser amarelo, arredondado e destacado. O modal deve ser branco, com cabeçalho azul, avatar amarelo e bolhas de conversa claras.
 
-## Requisitos do atendimento
-- Saudação inicial da Criare IA.
-- Perguntar o nome do lead e utilizar o nome nas mensagens seguintes.
-- Após o nome, oferecer seleção de temas/personagens.
-- Caminho “Ver os temas” com opções de tema.
-- Caminho “Quero saber como funciona” com explicação do serviço.
-- Caminho “Tenho uma dúvida” com respostas orientativas e campo de texto livre.
-- Permitir seleção por botões e envio por campo de texto.
-- Permitir reiniciar a conversa.
+## Conteúdo e CTA
+- Headline: “O aniversário do seu filho está chegando?”
+- Apoio: “Transformamos seu momento simples em uma história real.”
+- Descrição: “Ensaios temáticos criados com inteligência artificial: seu filho dentro do universo que ele mais ama, sem sair de casa.”
+- CTA: “✨ Quero criar essa aventura”, direcionado ao Instagram da Agência Criare.
 
-## Critérios de aceite
-- A página abre em `/` sem dependências externas para funcionar.
-- O CTA abre o Instagram em nova aba.
-- O chat muda de estado e mostra mensagens observáveis a cada escolha.
-- A composição não quebra em telas estreitas.
+## Fluxo do modal
+A conversa começa exatamente com:
+1. “Oi! 👋✨ Eu sou a Criare IA.”
+2. “Me conta uma coisa...”
+3. “Qual é o personagem ou universo que faz os olhos do seu pequeno brilharem? 🥰”
+
+As ações rápidas iniciais são:
+- “🦸 Ver os temas”
+- “📸 Quero saber como funciona”
+- “💬 Tenho uma dúvida”
+
+Não perguntar o nome do lead no início. O campo de texto deve usar “Escreva sua mensagem...”.
+
+## Responsividade
+A composição deve funcionar em desktop e mobile, mantendo o gradiente, a hierarquia do texto e o modal como foco de conversão.
