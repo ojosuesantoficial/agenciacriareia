@@ -333,3 +333,9 @@
 @media (max-width: 560px) {
   .package-card { flex-basis: 205px; min-height: 288px; }
 }
+
+/* O cartão PIX é uma etapa do histórico, antes da confirmação do comprovante. */
+.message-row:has(.payment-flow) { display: block !important; width: 100%; }
+.message-row:has(.payment-flow) .payment-flow { width: 100%; margin-left: 0; }
+
+.payment-note { margin-top: 9px; padding: 10px 12px; border-radius: 4px 15px 15px 15px; color: #464b65; background: #fff; font-size: 13px; line-height: 1.45; box-shadow: 0 2px 9px rgba(43,58,109,.06); }
