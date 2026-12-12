@@ -76,9 +76,9 @@ const starterMessages: Message[] = [
 const themeDisplayName = (theme: Theme) => theme.title.replace(/\s[^\p{L}\p{N}].*$/u, '');
 
 const packageOptions: PackageOption[] = [
-  { id: '10', photos: 10, price: 'R$ 34,90', description: 'Uma seleção especial para guardar esse momento. ❤️' },
-  { id: '20', photos: 20, price: 'R$ 74,90', description: 'Mais cenas, mais aventuras e mais lembranças. ✨', featured: true },
-  { id: '30', photos: 30, price: 'R$ 104,90', description: 'Para transformar a festa em uma verdadeira coleção de aventuras. 🦸' },
+  { id: '4', photos: 4, price: 'R$ 17,90', description: 'Uma seleção especial para guardar esse momento. ❤️' },
+  { id: '10', photos: 10, price: 'R$ 29,90', description: 'Mais cenas, mais aventuras e mais lembranças. ✨', featured: true },
+  { id: '20', photos: 20, price: 'R$ 49,90', description: 'Para transformar a festa em uma verdadeira coleção de aventuras. 🦸' },
 ];
 
 const PIX_CNPJ = '63.665.794/0001-22';
