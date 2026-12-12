@@ -110,11 +110,22 @@ function App() {
 
   const delayedReply = (next: Message[], after?: () => void) => {
     setIsTyping(true);
-    window.setTimeout(() => {
-      setMessages((current) => [...current, ...next]);
-      setIsTyping(false);
-      after?.();
-    }, 420);
+    const deliver = (index: number) => {
+      if (index >= next.length) {
+        setIsTyping(false);
+        after?.();
+        return;
+      }
+      setMessages((current) => [...current, next[index]]);
+      if (index + 1 < next.length) {
+        setIsTyping(true);
+        window.setTimeout(() => deliver(index + 1), 620);
+      } else {
+        setIsTyping(false);
+        after?.();
+      }
+    };
+    window.setTimeout(() => deliver(0), next.length ? 520 : 420);
   };
 
   const sendMessage = (event?: FormEvent) => {
