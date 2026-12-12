@@ -172,8 +172,7 @@ function App() {
       { id: baseId + 1, role: 'ai', text: 'Aí sim! 😍' },
       { id: baseId + 2, role: 'ai', text: `Você escolheu o tema ${selectedThemeName}.` },
       { id: baseId + 3, role: 'ai', text: 'Agora vamos escolher quantas fotos você quer criar. 📸' },
-      { id: baseId + 4, role: 'ai', text: 'Quantas aventuras você quer guardar desse dia?' },
-    ], () => setPackageAfterMessageId(baseId + 4));
+    ], () => setPackageAfterMessageId(baseId + 3));
   };
 
   const choosePackage = (option: PackageOption) => {

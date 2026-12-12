@@ -289,3 +289,13 @@
   50% { background-position: 60% 45%; opacity: .9; }
   100% { background-position: 100% 100%; opacity: .76; }
 }
+
+/* Roxo dominante em movimento; o azul-bebê entra apenas como nuance suave. */
+.site-shell { background: linear-gradient(125deg, #542b9d 0%, #7025b5 28%, #a82aab 54%, #d53d91 76%, #ee7378 100%); background-size: 260% 260%; animation: purpleFlow 16s ease-in-out infinite alternate; }
+.site-shell::before { opacity: .72; background: radial-gradient(circle at 12% 18%, rgba(185, 231, 255, .3), transparent 19%), radial-gradient(circle at 84% 22%, rgba(145, 106, 238, .42), transparent 29%), radial-gradient(circle at 48% 78%, rgba(109, 45, 181, .36), transparent 35%); }
+.site-shell::after { opacity: .2; background: radial-gradient(circle at 18% 28%, rgba(185, 231, 255, .28), transparent 20%), radial-gradient(circle at 78% 58%, rgba(145, 106, 238, .34), transparent 28%), radial-gradient(circle at 48% 92%, rgba(255, 152, 180, .24), transparent 30%); }
+@keyframes purpleFlow {
+  0% { background-position: 0% 24%; }
+  50% { background-position: 52% 68%; }
+  100% { background-position: 100% 34%; }
+}
