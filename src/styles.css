@@ -274,3 +274,18 @@
   50% { transform: translate3d(4%, -4%, 0) scale(1.08) rotate(2deg); }
   100% { transform: translate3d(-2%, 5%, 0) scale(1) rotate(-1deg); }
 }
+
+/* Paleta principal solicitada: azul-bebê e roxo mudando gradualmente. */
+.site-shell { background: linear-gradient(125deg, #bfeeff 0%, #a9d7ff 25%, #a99be8 52%, #8a68ca 76%, #b477d0 100%); background-size: 260% 260%; animation: babyBluePurpleFlow 18s ease-in-out infinite alternate; }
+.site-shell::before { background: radial-gradient(circle at 16% 18%, rgba(220, 247, 255, .72), transparent 28%), radial-gradient(circle at 84% 24%, rgba(180, 151, 255, .58), transparent 28%), radial-gradient(circle at 48% 78%, rgba(124, 94, 206, .38), transparent 36%); background-size: 150% 150%; animation: softColorDrift 16s ease-in-out infinite alternate; }
+.site-shell::after { background: radial-gradient(circle at 18% 28%, rgba(205, 243, 255, .42), transparent 24%), radial-gradient(circle at 78% 58%, rgba(171, 143, 245, .34), transparent 28%), radial-gradient(circle at 48% 92%, rgba(221, 178, 244, .3), transparent 30%); }
+@keyframes babyBluePurpleFlow {
+  0% { background-position: 0% 20%; }
+  50% { background-position: 52% 70%; }
+  100% { background-position: 100% 35%; }
+}
+@keyframes softColorDrift {
+  0% { background-position: 0% 0%; opacity: .72; }
+  50% { background-position: 60% 45%; opacity: .9; }
+  100% { background-position: 100% 100%; opacity: .76; }
+}
