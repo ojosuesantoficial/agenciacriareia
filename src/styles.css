@@ -317,3 +317,19 @@
   .package-card { flex-basis: 180px; min-height: 260px; padding: 18px 13px 13px; }
   .package-card strong { font-size: 40px; }
 }
+
+/* Carrossel horizontal dos pacotes grandes: arraste para revelar os próximos cards. */
+.package-grid { overflow-x: scroll; scroll-snap-type: x mandatory; scroll-behavior: smooth; cursor: grab; -webkit-overflow-scrolling: touch; scrollbar-width: thin; scrollbar-color: #7894d6 #e5eaf7; }
+.package-grid:active { cursor: grabbing; }
+.package-grid::-webkit-scrollbar { display: block; height: 7px; }
+.package-grid::-webkit-scrollbar-track { border-radius: 99px; background: #e5eaf7; }
+.package-grid::-webkit-scrollbar-thumb { border-radius: 99px; background: #7894d6; }
+.package-card { flex-basis: 220px; min-height: 300px; padding: 22px 17px 16px; scroll-snap-align: start; }
+.package-card strong { font-size: 48px; }
+.package-card small { font-size: 13px; }
+.package-card b { font-size: 21px; }
+.package-card p { min-height: 82px; font-size: 12px; }
+.package-card button { padding: 14px 8px; font-size: 13px; }
+@media (max-width: 560px) {
+  .package-card { flex-basis: 205px; min-height: 288px; }
+}
