@@ -17,6 +17,7 @@ const categories: Category[] = [
     id: 'birthday', label: '🎉 Aniversário Infantil', themes: [
       { title: 'Mesversário 🎂', description: 'Cada mês do seu bebê vira uma cena encantada, com bolo, balões e muito carinho.', image: `${IMG}d3e45a05dbf8249f3c3473cd7ce2c452_image-1797013627859.jpg` },
       { title: 'Aniversário 🎈', description: 'A idade que ele tanto esperou ganha cenário de festa, luzes e muita alegria.', image: `${IMG}205a6922b68cee4efda0f4f2c8d23921_image-1797013633618.jpg` },
+      { title: 'Aniversário Encantado 🎉', description: 'Uma celebração colorida para transformar o aniversário em uma lembrança inesquecível.', image: '/catalog/catalog-7.png' },
       { title: 'Natal 🎄', description: 'Um Natal mágico, com árvore iluminada, presentes e o primeiro Natal do seu bebê.', image: `${IMG}0c0db3f70d161f933fb2be2201c45bf9_image-1797013632090.jpg` },
       { title: 'Mesversário Lilás 💜', description: 'Um cenário lilás, delicado e cheio de luz para guardar essa fase.', image: `${IMG}bc7e9ec6ddb7ce9ac514736614e39f29_image-1797013628628.jpg` },
       { title: 'Mesversário Rosa 🎀', description: 'Festa cor-de-rosa, com bolo e balões para celebrar mais um mês.', image: `${IMG}ff8862e14cc312b3bec1fa141ca9c0c9_image-1797013629260.jpg` },
@@ -52,6 +53,9 @@ const categories: Category[] = [
       { title: 'Meu Primeiro Natal Bebê 🌟', description: 'A carinha do bebê transformada em uma cena de Natal inesquecível.', image: `${IMG}d9f738a6aeaafa8b981d4dc0498b4f2c_image-1797013632667.jpg` },
       { title: 'Natal Bebê 🎅', description: 'O bebê em uma cena natalina cheia de ternura e brilho.', image: `${IMG}bb54242b5f507cd19429ec66b3e3c909_image-1797013634091.jpg` },
       { title: 'Natal Tradicional 🎄', description: 'Verde e vermelho, árvore iluminada e o clima clássico do Natal.', image: `${IMG}feb9024e946f3e3d124f4fd40fbf4f09_image-1797013635608.jpg` },
+      { title: 'Natal do Menino 🎅', description: 'Um ensaio natalino cheio de carinho, presentes e magia para guardar para sempre.', image: '/catalog/catalog-12313123.png' },
+      { title: 'Natal da Menina 🎄', description: 'Uma cena encantadora de Natal com luzes, árvore e muita delicadeza.', image: '/catalog/catalog-3.png' },
+      { title: 'Meu Primeiro Natal Especial 🎁', description: 'O primeiro Natal registrado em uma imagem doce e inesquecível.', image: '/catalog/catalog-menino.png' },
       { title: 'Meu Primeiro Natal Menina 🎀', description: 'Um Natal delicado, com vestido de festa e muita doçura.', image: `${IMG}43c67634da47321cd4d32e4bf01536e4_image-1797013637868.jpg` },
     ],
   },
@@ -63,6 +67,7 @@ const categories: Category[] = [
       { title: 'Mesversário Bebê 🍼', description: 'Bolo, balões e muita fofura para celebrar mais um mês de vida.', image: `${IMG}b5ec8f798d835e910151510533ee1d0a_image-1797013633154.jpg` },
       { title: 'Mesversário Dourado 👑', description: 'Detalhes dourados, luz suave e um cenário elegante.', image: `${IMG}c1e4d2f4821fb7bbe0cd9a8e5b37fdd1_image-1797013636395.jpg` },
       { title: 'Mesversário Luxo 🕯️', description: 'Um ensaio sofisticado, com dourado e muito charme.', image: `${IMG}b608d9e822584089e2c010b6b05c10d2_image-1797013637425.jpg` },
+      { title: 'Mesversário Menina 🎀', description: 'Um cenário delicado e cor-de-rosa para celebrar mais um mês de vida.', image: '/catalog/catalog-menina.png' },
     ],
   },
 ];
