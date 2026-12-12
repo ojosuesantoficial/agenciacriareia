@@ -259,3 +259,10 @@
 @media (prefers-reduced-motion: reduce) {
   .site-shell, .site-shell::before, .blob, .brand-pill, .primary-cta, .chat-card { animation: none; }
 }
+
+/* Pacotes maiores, mantendo os três cards na storyline horizontal do modal. */
+.package-card { flex-basis: 166px; min-height: 224px; padding: 17px 13px 12px; }
+.package-card strong { font-size: 35px; }
+.package-card p { min-height: 58px; font-size: 10px; }
+.package-card button { padding: 11px 6px; font-size: 11px; }
+@media (max-width: 560px) { .package-card { flex-basis: 158px; min-height: 220px; } }
